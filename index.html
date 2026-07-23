@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaston Griffin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #fff;
+    color: #111827;
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 48px 36px 80px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    padding-bottom: 18px; border-bottom: 2px solid #1A3C6E; margin-bottom: 40px;
+  }
+  .name { font-family: 'EB Garamond', serif; font-size: 1.6rem; font-weight: 600; }
+  .meta { font-size: 0.7rem; color: #6B7280; text-align: right; line-height: 1.7; }
+
+  /* AGENDA */
+  .agenda {
+    background: #1A3C6E; color: white; padding: 26px 28px; margin-bottom: 40px;
+  }
+  .a-top-label {
+    font-size: 0.6rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.16em; color: rgba(255,255,255,0.45); margin-bottom: 14px;
+  }
+  .a-title {
+    font-family: 'EB Garamond', serif; font-size: 1.3rem; font-style: italic;
+    font-weight: 400; color: white; margin-bottom: 16px;
+  }
+  .a-items { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .a-item { display: flex; gap: 12px; font-size: 0.87rem; color: rgba(255,255,255,0.8); }
+  .a-num { color: rgba(255,255,255,0.3); width: 18px; flex-shrink: 0; }
+  .a-ask {
+    padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.15);
+    font-size: 0.85rem; line-height: 1.65; color: rgba(255,255,255,0.65);
+  }
+  .a-ask strong { color: white; }
+
+  /* SECTIONS */
+  .sec { margin-bottom: 36px; }
+  .label {
+    font-size: 0.6rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.16em; color: #2563EB; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .label::before { content: ''; width: 18px; height: 2px; background: #2563EB; }
+  h2 {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.75rem; font-weight: 500; line-height: 1.15; margin-bottom: 12px;
+  }
+  h2 em { font-style: italic; color: #1A3C6E; }
+  p { font-size: 0.9rem; line-height: 1.75; color: #374151; font-weight: 300; }
+  p strong { font-weight: 600; color: #111827; }
+  p + p { margin-top: 10px; }
+  hr { border: none; border-top: 1px solid #E5E7EB; margin: 36px 0; }
+
+  /* TWO COL */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #E5E7EB; margin-top: 14px; border: 1px solid #E5E7EB; }
+  .col { background: #fff; padding: 22px 20px; }
+  .col.dark { background: #1A3C6E; }
+  .col-label { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #2563EB; display: block; margin-bottom: 8px; }
+  .col.dark .col-label { color: rgba(255,255,255,0.4); }
+  .col h3 { font-family: 'EB Garamond', serif; font-size: 1.3rem; font-weight: 500; margin-bottom: 8px; }
+  .col.dark h3 { color: white; }
+  .col p { font-size: 0.85rem; }
+  .col.dark p { color: rgba(255,255,255,0.7); }
+  .col-note { margin-top: 14px; padding-top: 12px; border-top: 1px solid #E5E7EB; font-size: 0.75rem; color: #9CA3AF; line-height: 1.5; }
+  .col.dark .col-note { border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.35); }
+  @media (max-width: 560px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ALIGN TABLE */
+  .table { border: 1px solid #E5E7EB; margin-top: 14px; }
+  .table-head {
+    display: grid; grid-template-columns: 1fr 1fr;
+    background: #1A3C6E; font-size: 0.58rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.6);
+  }
+  .table-head span { padding: 10px 16px; }
+  .table-head span:first-child { border-right: 1px solid rgba(255,255,255,0.15); }
+  .t-row { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #E5E7EB; }
+  .t-l { padding: 15px 16px; font-size: 0.83rem; line-height: 1.6; background: #EFF6FF; border-right: 1px solid #E5E7EB; color: #1E3A5F; }
+  .t-r { padding: 15px 16px; font-size: 0.83rem; line-height: 1.6; background: #fff; color: #374151; }
+  @media (max-width: 560px) {
+    .table-head, .t-row { grid-template-columns: 1fr; }
+    .t-l { border-right: none; border-bottom: 1px solid #E5E7EB; }
+    .table-head span:first-child { border-right: none; }
+  }
+
+  /* ASK */
+  .ask-items { display: flex; flex-direction: column; gap: 2px; background: #E5E7EB; border: 1px solid #E5E7EB; margin-top: 14px; }
+  .ask-item { background: #fff; padding: 20px 22px; display: flex; gap: 18px; align-items: flex-start; }
+  .ask-n { font-family: 'EB Garamond', serif; font-size: 2rem; font-weight: 400; color: #E5E7EB; line-height: 1; flex-shrink: 0; width: 28px; }
+  .ask-t { font-size: 0.9rem; line-height: 1.7; color: #374151; padding-top: 3px; }
+  .ask-t strong { color: #1A3C6E; font-weight: 600; }
+
+  footer {
+    margin-top: 40px; padding-top: 18px; border-top: 1px solid #E5E7EB;
+    display: flex; justify-content: space-between;
+    font-size: 0.7rem; color: #9CA3AF; flex-wrap: wrap; gap: 6px;
+  }
+  footer a { color: #2563EB; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="name">Gaston C. Griffin</div>
+  <div class="meta">Educator · Coach · Founder<br>Husband & Father of 4</div>
+</header>
+
+<!-- AGENDA — shown first, per wife's advice -->
+<div class="agenda">
+  <div class="a-top-label">Today — Here's the outline</div>
+  <div class="a-title">What I'll tell you. What I'll ask.</div>
+  <div class="a-items">
+    <div class="a-item"><span class="a-num">01</span><span>Who I am and why this work is meaningful to me</span></div>
+    <div class="a-item"><span class="a-num">02</span><span>My background at Alpha Schools and how Accountable Purpose & Pulse Check were born</span></div>
+    <div class="a-item"><span class="a-num">03</span><span>Where the ventures stand today and where they're going</span></div>
+    <div class="a-item"><span class="a-num">04</span><span>How this aligns with the work McKinsey is doing in youth behavioral health</span></div>
+  </div>
+  <div class="a-ask"><strong>Then I'll ask:</strong> Does any of this resonate? Do you have immediate feedback? Are there connections — people or organizations — that would be meaningful for me, or where what I've built could add real value?</div>
+</div>
+
+<!-- 01 WHO & WHY -->
+<div class="sec">
+  <div class="label">01 — Who I Am & Why This Matters to Me</div>
+  <h2>I saw a gap. I <em>built the solution.</em></h2>
+  <p>I grew up working with young people — teaching health, coaching basketball, and mentoring students in youth ministry on the west side of Chicago. What I kept seeing was that schools were developing athletes and students academically, but no one was developing the <strong>whole person.</strong> That gap is why I built Accountable Purpose.</p>
+  <p>15+ years later — across San Antonio, Chicago, and now Texas — that mission hasn't changed. Everything I've built comes from being in the room with young people, not observing from a distance.</p>
+</div>
+
+<hr>
+
+<!-- 02 ALPHA & THE ORIGIN -->
+<div class="sec">
+  <div class="label">02 — Alpha Schools & How the App Was Born</div>
+  <h2>Built from the <em>inside out.</em></h2>
+  <p>In 2020 I joined Alpha Schools as a Guide — an innovative learning model in Austin where students direct their own learning. In my second year, I approached <strong>Joe</strong> — Alpha's founder — with the idea for Accountable Purpose as a technology. He believed in it. Alpha built the app for me. I piloted it with <strong>100 students and 15 teachers</strong> inside Alpha Schools.</p>
+  <p>From there, Pulse Check became a vendor with Chicago Public Schools and started a partnership with the Peace and Education Coalition — a real proof of concept that the framework could live beyond a single campus.</p>
+</div>
+
+<hr>
+
+<!-- 03 WHERE WE ARE -->
+<div class="sec">
+  <div class="label">03 — Where the Ventures Stand</div>
+  <h2>Two ventures. <em>One mission.</em></h2>
+  <div class="two-col">
+    <div class="col">
+      <span class="col-label">Coaching Framework</span>
+      <h3>Accountable Purpose</h3>
+      <p>Students set goals across four dimensions — Physical, Intellectual, Emotional, Social — and check in weekly. Coaches walk alongside them, not from a distance.</p>
+      <div class="col-note">Introduced at UT Austin Sports & Social Work program · Implemented in schools, teams & alternative programs</div>
+    </div>
+    <div class="col dark">
+      <span class="col-label">SaaS Platform</span>
+      <h3>Pulse Check</h3>
+      <p>The technology that scales the coaching. Students check in via app. AI delivers instant feedback. The human mentor sees everything simultaneously.</p>
+      <div class="col-note">Built with licensed mental health professionals · CPS vendor · Peace & Education Coalition partnership</div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- 04 ALIGNMENT -->
+<div class="sec">
+  <div class="label">04 — The Alignment with McKinsey's Work</div>
+  <h2>What McKinsey is scaling — <em>I've been proving.</em></h2>
+  <div class="table">
+    <div class="table-head">
+      <span>McKinsey CYBHI — Goal</span>
+      <span>Accountable Purpose & Pulse Check</span>
+    </div>
+    <div class="t-row">
+      <div class="t-l">Shift from <strong>crisis response to prevention</strong></div>
+      <div class="t-r">Students check in weekly — before crisis. Proactive by design.</div>
+    </div>
+    <div class="t-row">
+      <div class="t-l">Meet young people <strong>where they already are</strong></div>
+      <div class="t-r">In the school. Through the app at home. Wherever the student is.</div>
+    </div>
+    <div class="t-row">
+      <div class="t-l"><strong>Technology + human support</strong> working together</div>
+      <div class="t-r">AI coaching after every check-in. Human mentor sees it all. Tech deepens the relationship — never replaces it.</div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<!-- THE ASK -->
+<div class="sec">
+  <div class="label">The Ask</div>
+  <h2><em>Does this resonate?</em></h2>
+  <div class="ask-items">
+    <div class="ask-item">
+      <div class="ask-n">1</div>
+      <div class="ask-t"><strong>Does this resonate</strong> with the work you're doing — or the problems you're seeing?</div>
+    </div>
+    <div class="ask-item">
+      <div class="ask-n">2</div>
+      <div class="ask-t"><strong>Any immediate feedback</strong> — where do you see the opportunity or the gap?</div>
+    </div>
+    <div class="ask-item">
+      <div class="ask-n">3</div>
+      <div class="ask-t"><strong>Are there connections</strong> that would be meaningful — people who could benefit from what I've built, or who I could learn from?</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>Gaston.Griffin@gmail.com · 210-274-5919</span>
+  <span><a href="https://linkedin.com/in/gastongriffin">linkedin.com/in/gastongriffin</a> · <a href="https://www.accountablepurpose.com">accountablepurpose.com</a></span>
+</footer>
+
+</body>
+</html>
